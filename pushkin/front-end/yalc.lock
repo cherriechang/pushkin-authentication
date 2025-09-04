@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "packages": {
+    "hi_web": {
+      "signature": "e7dc62e00c9f20779856368431b5188a",
+      "file": true
+    }
+  }
+}

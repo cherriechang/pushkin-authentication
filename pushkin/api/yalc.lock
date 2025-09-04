@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "packages": {
+    "hi_api": {
+      "signature": "230d401c327929f7cdd071e92dbc3dda",
+      "file": true
+    }
+  }
+}

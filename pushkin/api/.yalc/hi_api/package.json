@@ -1,0 +1,20 @@
+{
+  "name": "hi_api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build/index.js",
+  "files": [
+    "build/*"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "babel src -d build"
+  },
+  "author": "L3",
+  "license": "MIT",
+  "dependencies": {
+    "build-if-changed": "^1.5.5",
+    "pushkin-api": "^1.6.0"
+  },
+  "yalcSig": "230d401c327929f7cdd071e92dbc3dda"
+}
