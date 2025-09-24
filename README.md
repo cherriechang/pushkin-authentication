@@ -35,6 +35,6 @@ Current issue: Experiment hangs on Loading... or Processing... (cannot successfu
   - In your app's index.js, Import Auth0Provider, then wrap the <App /> component in it (see repo for reference). You will need to change the domain and clientId based on what your setup in Auth0 online has.
  
 #### Additional changes that may help with integration but have not yet solved the issue
-- Add to actions folder AuthSync.jsx (see example in this repo), then edited the userInfo.js in actions, plus the userIndo.js in reducers to include auth0. See this repo for this set of edits.
+- Add to actions folder AuthSync.jsx (see example in this repo), then edited the userInfo.js in actions, plus the userInfo.js in reducers to include auth0. Also made changes to userInfo.js in sagas. See this repo for this set of edits.
 - Edits to experiment itself:
   - May be worth adding a try/catch, and a timeout around the problem functions when troubleshooting, and just to make it clearer to eventual users when something might not be working (so it doesn't just hang at Loading... or Processing... forever without any indication something is wrong).
