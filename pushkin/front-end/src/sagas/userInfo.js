@@ -10,12 +10,10 @@ export function* getUserLogic(action) {
     let userId;
 
     if (action.isAuthenticated && action.user) {
-      // Use Auth0 user ID or email as the main identifier
       userId = action.user.sub || action.user.email;
       console.log("Using Auth0 user ID:", userId);
     } else {
-      // Fallback to Pushkin session ID
-      userId = yield call(session.get); // Ensure this returns a string or ID
+      userId = session.get(); // no need for yield/call since it's sync
       console.log("Using session-based user ID:", userId);
     }
 

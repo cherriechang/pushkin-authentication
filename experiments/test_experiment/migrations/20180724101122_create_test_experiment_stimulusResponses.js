@@ -1,7 +1,7 @@
 // const knex = require('knex')(require('./knex.config.js'));
 
 exports.up = function(knex) {
-  return knex.schema.createTable('hi_stimulusResponses', table => {
+  return knex.schema.createTable('test_experiment_stimulusResponses', table => {
     table.increments('id').primary();
     table.string('user_id');
     table.string('stimulus', 1000).notNullable();
@@ -12,5 +12,5 @@ exports.up = function(knex) {
 };
 
 exports.down = function(knex) {
-  return knex.schema.dropTable('hi_stimulusResponses');
+  return knex.schema.dropTable('test_experiment_stimulusResponses');
 };

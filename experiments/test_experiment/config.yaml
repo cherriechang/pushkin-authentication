@@ -1,13 +1,13 @@
-experimentName: hi
-shortName: hi
+experimentName: test_experiment
+shortName: test_experiment
 apiControllers:
-  mountPath: hi
+  mountPath: test_experiment
   location: api controllers
   name: mycontroller
 worker:
   location: worker
   service:
-    image: hi
+    image: test_experiment
     links:
       - message-queue
       - test_db

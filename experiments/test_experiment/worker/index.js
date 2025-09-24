@@ -4,9 +4,9 @@ const defaultHandler = workers.defaultHandler;
 
 const options = {
 	amqpAddress: process.env.AMQP_ADDRESS || 'amqp://localhost',
-	readQueue: 'hi_quiz_dbread',
-	writeQueue: 'hi_quiz_dbwrite',
-	taskQueue: 'hi_quiz_taskworker',
+	readQueue: 'test_experiment_quiz_dbread',
+	writeQueue: 'test_experiment_quiz_dbwrite',
+	taskQueue: 'test_experiment_quiz_taskworker',
 };
 
 const connection = {
@@ -33,7 +33,7 @@ worker.init()
 			console.log(`handling test method got data: ${data}`);
 			return `successfully got ${data}`;
 		});
-		worker.useHandler(defaultHandler, connection, 'hi', transactionOps);
+		worker.useHandler(defaultHandler, connection, 'test_experiment', transactionOps);
 		worker.start();
 	})
 	.catch(err => {

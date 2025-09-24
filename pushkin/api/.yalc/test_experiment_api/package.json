@@ -1,5 +1,5 @@
 {
-  "name": "hi_api",
+  "name": "test_experiment_api",
   "version": "1.0.0",
   "description": "",
   "main": "build/index.js",
@@ -16,9 +16,5 @@
     "build-if-changed": "^1.5.5",
     "pushkin-api": "^1.6.0"
   },
-  "devDependencies": {
-    "@babel/cli": "^7.10.5",
-    "@babel/core": "^7.10.5",
-    "@babel/preset-env": "^7.10.4"
-  }
+  "yalcSig": "3ae936826fcb0b71207197a24f1d8e40"
 }

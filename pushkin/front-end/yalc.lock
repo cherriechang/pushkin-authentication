@@ -4,6 +4,10 @@
     "hi_web": {
       "signature": "e7dc62e00c9f20779856368431b5188a",
       "file": true
+    },
+    "test_experiment_web": {
+      "signature": "2ad2111ac73392e50a649898156a2d8b",
+      "file": true
     }
   }
 }

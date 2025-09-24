@@ -23,6 +23,7 @@ import rootSaga from './sagas/index';
 
 // Auth0 integration
 import { Auth0Provider } from '@auth0/auth0-react';
+import AuthSync from "./actions/AuthSync"; // Testing one method for resolution - this might not be required, but is worth persuing as a solution)
 
 // //Stylin
 // import './index.css'; // drop??
@@ -50,6 +51,15 @@ const onRedirectCallback = (appState) => {
   );
 };
 
+// // Possible alternative onRedirectCallback to test when repairing auth0 integration:
+// const onRedirectCallback = (appState) => {
+//   window.history.replaceState(
+//     {},
+//     document.title,
+//     appState?.targetUrl || window.location.pathname
+//   );
+// };
+
 //Renders the front end
 const root = createRoot(document.getElementById('root'));
 
@@ -65,6 +75,8 @@ root.render(
         useRefreshTokens={true}
         cacheLocation="localstorage"
       >
+        <AuthSync />
+        {/* Added AuthSync here for testing possible auth0 repairs */}
         <App />
       </Auth0Provider>
     </Router>

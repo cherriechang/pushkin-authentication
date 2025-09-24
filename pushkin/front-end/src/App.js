@@ -22,6 +22,7 @@ import Profile from "./components/Authentication/Profile";
 
 // Auth0 integration
 import { useAuth0 } from '@auth0/auth0-react';
+import AuthSync from "./actions/AuthSync"; // Testing one method for resolution - this might not be required, but is worth persuing as a solution)
 
 function App() {
   const { user, isAuthenticated, isLoading } = useAuth0();
@@ -42,6 +43,9 @@ function App() {
     <>
       <div className="App" style={{ minHeight: "100vh", position: "relative" }}>
         <Header />
+        <AuthSync />
+        {/* Troubleshooting using this AuthSync as an option towards resolution - thus far not resolved */}
+
         <Switch>
           <Route exact path="/">
             <HomePage />

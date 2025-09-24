@@ -1,5 +1,5 @@
 {
-  "name": "hi_worker",
+  "name": "test_experiment_worker",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",

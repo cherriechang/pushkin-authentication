@@ -17,13 +17,17 @@ const expOptions = require("./options").default;
 // from the config.yaml at the top level of the experiment
 const expConfig = jsYaml.load(fs.readFileSync("../config.yaml"), "utf8");
 
-const pushkin = new PushkinClient();
+// const pushkin = new PushkinClient();
+const pushkin = new PushkinClient({
+  api: "http://localhost",
+  useSessionAuth: true,
+    fetchOptions: { credentials: 'include' },
+});
+//Testing auth0 broken pipeline to backend
 
-const mapStateToProps = (state) => {
-  return {
-    userID: state.userInfo.userID,
-  };
-};
+const mapStateToProps = (state) => ({
+  userID: state.userInfo.userID,
+});
 
 class quizComponent extends React.Component {
   constructor(props) {
@@ -32,13 +36,31 @@ class quizComponent extends React.Component {
   }
 
   componentDidMount() {
-    this.startExperiment();
+    console.log("componentDidMount userID:", this.props.userID);
+    if (this.props.userID) {
+      this.startExperiment();
+    }
+  }
+
+  componentDidUpdate(prevProps) {
+    console.log(
+      "componentDidUpdate prev userID:", prevProps.userID,
+      "current userID:", this.props.userID
+    );
+    console.log("Redux userInfo state:", this.props);
+    // Only start once, after userID is reliably set
+    if (!prevProps.userID && this.props.userID && !this.state.experimentStarted) {
+      this.startExperiment();
+    }
   }
 
   async startExperiment() {
-    this.setState({ experimentStarted: true });
+    console.log("startExperiment called with userID:", this.props.userID);
+    this.setState({ experimentStarted: true, loading: true });
 
+    console.log("Connecting to pushkin...");
     await pushkin.connect(this.props.api);
+    console.log("Connected to pushkin api:", this.props.api);
 
     // If data collection for the experiment is paused, make sure their userID doesn't get saved
     if (expConfig.dataPaused) {
@@ -46,12 +68,38 @@ class quizComponent extends React.Component {
         "Data collection for this experiment is currently paused. No data will be saved.",
       );
     } else {
+        try {
+        console.log("Preparing experiment run...");
+
+        // Retry logic: try up to 3 times before failing
+        const maxRetries = 3;
+        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+          try {
+            if (!this.props.userID) {
+              console.warn("UserID is null, cannot prep experiment");
+              return;
+            }
+            await pushkin.prepExperimentRun(this.props.userID);
+            console.log("Experiment run prepared.");
+            break; // success
+          } catch (err) {
+            console.warn(`prepExperimentRun attempt ${attempt} failed:`, err);
+            if (attempt === maxRetries) throw err;
+            await new Promise(r => setTimeout(r, 1000 * attempt)); // backoff
+          }
+        }
+      } catch (err) {
+        console.error("prepExperimentRun failed:", err);
+        this.setState({ loading: false, error: err.message || "Experiment setup failed. Please try again later." });
+        return;
+      }
       // Wait until userID is not null (necessary for correct data logging in the users and userResults tables)
       // Remove this when a better solution is found (see https://github.com/pushkin-consortium/pushkin/issues/352)
-      while (!this.props.userID) {
-        await new Promise((resolve) => setTimeout(resolve, 100));
+      if (!this.props.userID) {
+        // Error state
+        this.setState({ loading: false, error: "User ID not found. Please log in or refresh the page." });
+        return;
       }
-      await pushkin.prepExperimentRun(this.props.userID);
     }
 
     const jsPsych = initJsPsych({
@@ -139,6 +187,7 @@ class quizComponent extends React.Component {
     return (
       <div>
         {this.state.loading && <h1>Loading...</h1>}
+        {this.state.error && <p style={{ color: "red" }}>{this.state.error}</p>}
         <div id="jsPsychTarget" />
         {this.state.experimentComplete && <p>Thank you for participating!</p>}
         {this.state.experimentComplete && expConfig.showResults && (

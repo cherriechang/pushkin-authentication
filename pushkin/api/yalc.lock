@@ -4,6 +4,10 @@
     "hi_api": {
       "signature": "230d401c327929f7cdd071e92dbc3dda",
       "file": true
+    },
+    "test_experiment_api": {
+      "signature": "3ae936826fcb0b71207197a24f1d8e40",
+      "file": true
     }
   }
 }
