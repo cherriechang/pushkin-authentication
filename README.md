@@ -38,3 +38,4 @@ Current issue: Experiment hangs on Loading... or Processing... (cannot successfu
 - Add to actions folder AuthSync.jsx (see example in this repo), then edited the userInfo.js in actions, plus the userInfo.js in reducers to include auth0. Also made changes to userInfo.js in sagas. See this repo for this set of edits.
 - Edits to experiment itself:
   - May be worth adding a try/catch, and a timeout around the problem functions when troubleshooting, and just to make it clearer to eventual users when something might not be working (so it doesn't just hang at Loading... or Processing... forever without any indication something is wrong).
+  - Various testing console.logs are available in the version of the experiment index.js in this repo - please refer to this code when trying to repair issues.
