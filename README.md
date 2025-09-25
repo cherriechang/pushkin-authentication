@@ -1,11 +1,11 @@
 # Pushkin Auth0 integration - work-in-progess - DO NOT implement until troubleshooting for front- to back-end issues are repaired.
-Current issue: Experiment hangs on Loading... or Processing... (cannot successfully run pushkin.prepExperimentRun, pushkin.tabulateAndPostResults, or pushkin.saveStimulusResponse functions.
+Current issue: Experiment hangs on Loading... or Processing... (cannot successfully run pushkin.prepExperimentRun, pushkin.tabulateAndPostResults, or pushkin.saveStimulusResponse functions.)
 
 ### Troubleshooting notes (what has been tried thus far)
-- Tested userID and API url to ensure app receives them before running problem functions - did not resolve
-- Changed userID setup in the reducers and sagas, made auth0 and redux use different naming for isAuthenticated - did not resolve
+- Tested userID and API url to ensure app receives them before running problem functions - added await but did not resolve issue; also not resolved even when hard coding these two variables.
+- Changed userID setup in the actions, reducers, and sagas, tried having auth0 and redux use different naming for isAuthenticated - did not resolve
 - Tried adding to actions to incorporate auth0 reducer - did not resolve
-- Tested is CORS issue - it seems to not be
+- Tested if CORS issue - it seems to not be
 
 ### Recommendations for places to troubleshoot next
 - Ultimately, the issue seems to be Axios related
