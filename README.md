@@ -8,6 +8,7 @@ Current issue: Experiment hangs on Loading... or Processing... (cannot successfu
 - Tested is CORS issue - it seems to not be
 
 ### Recommendations for places to troubleshoot next
+- Possible issue with docker/postgres and migrations - might not be setting up database or migrations?
 - Investigate RabbitMQ messaging - may be where issue occurs. Consider potentially removing or replacing with alternate system (previous lab that built off of pushkin removed RabbitMQ because of repeated issues breaking the site)
 - Backend - sort out the expectations for feeding the database - there may be overly rigid rules somewhere, such as expected format of the userID (although hard-coding did not fix, so something more general in data format may instead be changing when Auth0 is installed into the site?)
 
