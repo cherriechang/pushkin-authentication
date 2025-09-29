@@ -6,11 +6,11 @@ Current issue: Experiment hangs on Loading... or Processing... (cannot successfu
 - Changed userID setup in the actions, reducers, and sagas, tried having auth0 and redux use different naming for isAuthenticated - did not resolve
 - Tried adding to actions to incorporate auth0 reducer - did not resolve
 - Tested if CORS issue - it seems to not be
+- After testing, seems RabbitMQ is not causing the issue (even when messaging seems to be working, issue still remains)
 
 ### Recommendations for places to troubleshoot next
 - Ultimately, the issue seems to be Axios related
 - Possible issue with docker/postgres and migrations - might not be setting up database or migrations?
-- Investigate RabbitMQ messaging - may be where issue occurs. Consider potentially removing or replacing with alternate system (previous lab that built off of pushkin removed RabbitMQ because of repeated issues breaking the site)
 - Backend - sort out the expectations for feeding the database - there may be overly rigid rules somewhere, such as expected format of the userID (although hard-coding did not fix, so something more general in data format may instead be changing when Auth0 is installed into the site?)
 
 ### Other unrelated notes (including some issues to fix)
@@ -18,6 +18,7 @@ Current issue: Experiment hangs on Loading... or Processing... (cannot successfu
 - Occaisionally, Docker things needed more resetting than pushkin armageddon seemed to handle (ran into issues when trying to start from scratch, had to manually remove images via terminal I believe?)
 - Is there documentation for testing site with dynamic reloading? Seems like it is supposed to exist, does this require only running front-end? Should update the manual eventually if so, or if dynamic reloading is broken, should be fixed since having to rerun pushkinprep every single time any edit occurs is time consuming.
 - After I ran pushkin remove experiment and chose to fully remove, references to that experiment are still floating around in my repo causing issues. Specifically, in pushkin/api/src/controllers.json, pushkin/front-end/package.json (under dependencies - <obsolte-experiment>_web reference to .yalc should be removed, pushkin/front-end/yalc.lock
+- Though I believe I have confirmed it is not a RabbitMQ issue, this system may be rigid and cause similar blockages in workflow. Consider potentially removing or replacing with alternate system (previous lab that built off of pushkin removed RabbitMQ because of repeated issues breaking the site)
 
 ### What to do once integration is repaired
 - Determine how pushkin labs will select for auth0 integration. Do they follow steps manually for adding (see current integration pipeline), or do we build it into default site (perhaps building in logic somewhere so a change in one place turns integration on/off?
